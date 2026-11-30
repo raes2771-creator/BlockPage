@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Access blocked</title>
+	<style>
+		:root {
+			color-scheme: light;
+			font-family: Arial, Helvetica, sans-serif;
+			color: #1f2937;
+			background: #f3f5f8;
+		}
+
+		* {
+			box-sizing: border-box;
+		}
+
+		body {
+			margin: 0;
+			padding: 48px 20px;
+		}
+
+		main {
+			max-width: 760px;
+			margin: 0 auto;
+		}
+
+		.card {
+			margin-bottom: 20px;
+			padding: 28px;
+			background: #fff;
+			border: 1px solid #dfe3e8;
+			border-radius: 12px;
+			box-shadow: 0 4px 16px rgb(31 41 55 / 6%);
+		}
+
+		.notice {
+			border-top: 5px solid #b42318;
+		}
+
+		h1, h2 {
+			margin-top: 0;
+		}
+
+		h1 {
+			margin-bottom: 10px;
+			font-size: 1.8rem;
+		}
+
+		h2 {
+			font-size: 1.2rem;
+		}
+
+		p {
+			line-height: 1.6;
+		}
+
+		.reason {
+			margin: 20px 0;
+			padding: 14px 16px;
+			background: #fff4f2;
+			border-radius: 8px;
+		}
+
+		dl {
+			display: grid;
+			grid-template-columns: minmax(130px, 190px) 1fr;
+			gap: 12px 20px;
+			margin: 0;
+		}
+
+		dt {
+			font-weight: 700;
+		}
+
+		dd {
+			margin: 0;
+			overflow-wrap: anywhere;
+		}
+
+		.help-details {
+			color: #526071;
+		}
+
+		footer {
+			color: #526071;
+			font-size: 0.9rem;
+			text-align: center;
+		}
+
+		@media (max-width: 520px) {
+			body {
+				padding: 24px 14px;
+			}
+
+			.card {
+				padding: 22px;
+			}
+
+			dl {
+				grid-template-columns: 1fr;
+				gap: 4px;
+			}
+
+			dd {
+				margin-bottom: 10px;
+			}
+		}
+	</style>
+</head>
+<body>
+	<main>
+		<section class="card notice" aria-labelledby="page-title">
+			<h1 id="page-title">This page is blocked</h1>
+			<p>Your request could not be completed because the website is restricted by your organisation's web access policy.</p>
+
+			<div class="reason">
+				<strong>Reason:</strong> -REASONGIVEN-
+			</div>
+
+			<p>If you believe this block is a mistake or need access for work, follow the help steps below. Please do not retry repeatedly.</p>
+		</section>
+
+		<section class="card" aria-labelledby="help-title">
+			<h2 id="help-title">Need help or access?</h2>
+			<ol>
+				<li>Check that the web address is correct and that the site is needed for your work.</li>
+				<li>Contact <strong>[add your IT/help desk name]</strong> at <strong>[add email address or phone number]</strong>.</li>
+				<li>Include the request details below and explain why access is needed. Your support team can review the block.</li>
+			</ol>
+			<p class="help-details"><strong>Support hours:</strong> [add hours] &nbsp; <strong>Request process:</strong> [add instructions or link]</p>
+		</section>
+
+		<section class="card" aria-labelledby="details-title">
+			<h2 id="details-title">Request details</h2>
+			<dl>
+				<dt>User</dt>
+				<dd>-USER-</dd>
+
+				<dt>Date and time</dt>
+				<dd>-DATETIME-</dd>
+
+				<dt>Requested address</dt>
+				<dd>-SHORTURL-</dd>
+
+				<dt>Category</dt>
+				<dd>-CATEGORIES-</dd>
+			</dl>
+		</section>
+
+		<footer>
+			<p>These details are supplied by the web-filtering system. The system's logs—not this page—record the blocked request.</p>
+		</footer>
+	</main>
+</body>
+</html>
