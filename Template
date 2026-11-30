@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="utf-8">
+		<title>Block page</title>
+	</head>
+	<body>
+		<h1>Example custom block page</h1>
+
+		<p>
+			This page, <code>index.html</code>, is the default block page template.
+			Optionally, a filter group can be configured to use its own version, named
+			<code>index-<em>n</em>.html</code> (<em>n</em> is the group number).
+		</p>
+
+		<p>
+			Other files, such as images or JavaScript, can be included in the archive:
+		</p>
+
+		<img src="-BASE-/image.png" alt="Example image">
+
+		<p>
+			The following fields can be included and will be filled in automatically:
+		</p>
+
+		<!-- Note: in the HTML source, enter fields like this: -FIELD- -->
+		<table style="width: 100%;">
+			<tr>
+				<th>Field</th><th>Example</th><th>Explanation</th>
+			</tr>
+
+			<tr>
+				<td>&#45;URL&#45;</td><td>-URL-</td>
+				<td>Full URL of the request</td>
+			</tr>
+
+			<tr>
+				<td>&#45;SHORTURL&#45;</td><td>-SHORTURL-</td>
+				<td>Shorter version of the URL, with "..." appended if necessary</td>
+			</tr>
+
+			<tr>
+				<td>&#45;SERVERIP&#45;</td><td>-SERVERIP-</td>
+				<td>Address of the SmoothWall from the client's point of view</td>
+			</tr>
+
+			<tr>
+				<td>&#45;REASONGIVEN&#45;</td><td>-REASONGIVEN-</td>
+				<td>Reason given to user why the request was denied</td>
+			</tr>
+
+			<tr>
+				<td>&#45;REASONLOGGED&#45;</td><td>-REASONLOGGED-</td>
+				<td>Reason logged why the request was denied</td>
+			</tr>
+
+			<tr>
+				<td>&#45;USER&#45;</td><td>-USER-</td>
+				<td>Client username</td>
+			</tr>
+
+			<tr>
+				<td>&#45;DATETIME&#45;</td><td>-DATETIME-</td>
+				<td>Date and time (server timezone)</td>
+			</tr>
+
+			<tr>
+				<td>&#45;IP&#45;</td><td>-IP-</td>
+				<td>Client IP address</td>
+			</tr>
+
+			<tr>
+				<td>&#45;HOST&#45;</td><td>-HOST-</td>
+				<td>Client hostname (use of this field causes a name service lookup)</td>
+			</tr>
+
+			<tr>
+				<td>&#45;FILTERGROUP&#45;</td><td>-FILTERGROUP-</td>
+				<td>Name of the group the user is in</td>
+			</tr>
+
+			<tr>
+				<td>&#45;RAWFILTERGROUP&#45;</td><td>-RAWFILTERGROUP-</td>
+				<td>Number of the group the user is in</td>
+			</tr>
+
+			<tr>
+				<td>&#45;CATEGORIES&#45;</td><td>-CATEGORIES-</td>
+				<td>List of banned categories this page appears in</td>
+			</tr>
+			<tr>
+				<td>&#45;HIDEBYPASS&#45;</td><td>-HIDEBYPASS-</td>
+				<td>HTML style attribute value used to hide content when displaying a soft blockpage</td>
+			</tr>
+
+			<tr>
+				<td>&#45;SHOWBYPASS&#45;</td><td>-SHOWBYPASS-</td>
+				<td>HTML style attribute value used to show content when displaying a soft blockpage</td>
+			</tr>
+
+			<tr>
+				<td>&#45;BYPASS&#45;</td><td>-BYPASS-</td>
+				<td>URI to go to to bypass a soft blockpage</td>
+			</tr>
+			<tr>
+				<td>&#45;HIDEQUOTA&#45;</td><td>-HIDEQUOTA-</td>
+				<td>HTML style attribute value used to hide content when displaying a quota blockpage</td>
+			</tr>
+
+			<tr>
+				<td>&#45;SHOWQUOTA&#45;</td><td>-SHOWQUOTA-</td>
+				<td>HTML style attribute value used to show content when displaying a quota blockpage</td>
+			</tr>
+
+			<tr>
+				<td>&#45;SHOWQUOTABUTTON&#45;</td><td>-SHOWQUOTABUTTON-</td>
+				<td>HTML style attribute value used to control the display of the "use quota" button</td>
+			</tr>
+
+			<tr>
+				<td>&#45;REMAINING&#45;</td><td>-REMAINING-</td>
+				<td>The number of minutes of the user's quota time remaining</td>
+			</tr>
+
+			<tr>
+				<td>&#45;INTERVAL&#45;</td><td>-INTERVAL-</td>
+				<td>The duration, in minutes, of the user's quota interval time</td>
+			</tr>
+
+			<tr>
+				<td>&#45;QUOTAINFO&#45;</td><td>-QUOTAINFO-</td>
+				<td>Quota info hash to be posted to the quota cgi when starting a new quota interval.
+				Set it as the value of a hidden field called "quotainfo" to achieve this.</td>
+			</tr>
+
+			<tr>
+				<td>&#45;SSLLOGINURL&#45;</td><td>-SSLLOGINURL-</td>
+				<td>SSL login page URL.</td>
+			</tr>
+
+			<tr>
+				<td>&#45;NONSSLLOGINURL&#45;</td><td>-NONSSLLOGINURL-</td>
+				<td>Non-SSL login page URL.</td>
+			</tr>
+
+		</table>
+
+		<h2>Custom bypass controls:</h2>
+
+		<form method="get" action="https://-SERVERIP-:442/modules/guardian3/cgi-bin/unblock/tounblock.cgi">
+			<input type="hidden" name="URL"   value="-URL-">
+			<input type="hidden" name="GROUP" value="-RAWFILTERGROUP-">
+			<input type="hidden" name="USER"  value="-USER-">
+			<select name="CATLIST">-CUSTOMCATS-</select>
+			<input type="submit" name="ACTION_ADD_URL" value="Add URL">
+			<input type="submit" name="ACTION_ADD_DOMAIN" value="Add domain">
+		</form>
+
+		<h2>Temporary bypass controls:</h2>
+
+		<form method="get" action="https://-SERVERIP-:442/modules/guardian3/cgi-bin/bypass/totemporal.cgi">
+			<input type="hidden" name="URL"   value="-URL-">
+			<input type="hidden" name="GROUP" value="-RAWFILTERGROUP-">
+			<input type="hidden" name="USER"  value="-USER-">
+			<input type="submit" name="ACTION_BYPASS_60" value="1 Minute">
+			<input type="submit" name="ACTION_BYPASS_300" value="5 Minutes">
+			<input type="submit" name="ACTION_BYPASS_1800" value="30 minutes">
+			<input type="submit" name="ACTION_BYPASS_3600" value="60 minutes">
+		</form>
+
+		<h2>Soft block controls:</h2>
+		<p>Note: soft block must be enabled for this group.</p>
+
+		<div style='-SHOWBYPASS-'><a href="-BYPASS-">Soft blocked: continue</a></div>
+		<div style='-HIDEBYPASS-'>Note: must be soft blocked for this to work.</div>
+
+		<h2>Quota controls:</h2>
+		<p style="-HIDEQUOTA-">Quota controls not shown.  This message will disappear when they are shown.</p>
+		<p style="-SHOWQUOTA-">Access to this content is controlled by quota.  You have -REMAINING- minutes left of your quota.</p>
+		<form style="-SHOWQUOTABUTTON-" method="post" action="http://-SERVERADDRESS-/modules/guardian3/cgi-bin/quota.cgi">
+			<input type="submit" value="Access the content for -INTERVAL- minutes">
+			<input type="hidden" name="quotainfo" value="-QUOTAINFO-">
+		</form>
+
+	</body>
+</html>
